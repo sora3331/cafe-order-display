@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カフェテリア 注文状況</title>
+  <link rel="stylesheet" href="css/style.css?v=20261002-1">
+  <link rel="stylesheet" href="css/monitor-layouts.css?v=20261005-3">
+  <link rel="stylesheet" href="css/ui-trial.css?v=20261018-1">
+  <link rel="stylesheet" href="css/monitor-colors.css?v=20261030-visualrestore1">
+  <link rel="stylesheet" href="css/audio-status.css?v=20261117-audio-auto1">
+</head>
+<body>
+  <main class="status-screen" aria-label="注文状況表示画面">
+    <header class="screen-header">
+      <h1 class="screen-title">カフェテリア 注文状況</h1>
+      <div
+        class="server-connection-panel is-checking"
+        id="serverConnectionPanel"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="connection-state-row">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span class="connection-status" id="connectionStatus">接続確認中</span>
+        </span>
+        <span class="connection-message" id="connectionMessage">サーバーへの接続を確認しています</span>
+        <span class="connection-updated-at" id="connectionUpdatedAt">最終更新 取得できていません</span>
+      </div>
+    </header>
+
+    <section class="status-columns" aria-label="注文一覧">
+      <section class="status-column preparing-column" aria-labelledby="preparingHeading">
+        <h2 class="column-heading" id="preparingHeading">準備中</h2>
+        <ul class="order-list preparing-list" id="preparingList" aria-label="準備中の注文"></ul>
+      </section>
+
+      <section class="status-column ready-column" aria-labelledby="readyHeading">
+        <h2 class="column-heading" id="readyHeading">完成</h2>
+        <ul class="order-list ready-list" id="readyList" aria-label="完成した注文"></ul>
+        <div
+          class="ready-announcement"
+          id="readyAnnouncement"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+        >
+          <span class="ready-announcement-category" id="readyAnnouncementCategory"></span>
+          <span class="ready-announcement-number" id="readyAnnouncementNumber"></span>
+        </div>
+      </section>
+    </section>
+
+    <footer class="screen-footer">
+      <div class="monitor-controls">
+        <button
+          class="audio-enable-button"
+          id="audioEnableButton"
+          type="button"
+          aria-describedby="audioStatus"
+          hidden
+        >
+          音声をオンにする
+        </button>
+        <span class="audio-status" id="audioStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="guidance-text">完成欄に番号が表示された方は、カウンターへお越しください</p>
+    </footer>
+  </main>
+
+  <script src="js/ui-trial.js?v=20261030-visualrestore1"></script>
+  <script src="js/state.js?v=20261124-alacarte1"></script>
+  <script src="js/display.js?v=public-1"></script>
+</body>
+</html>

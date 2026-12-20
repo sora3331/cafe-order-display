@@ -1,0 +1,220 @@
+/* Opt-in monitor comparisons: display.html?layout=4x5 or ?layout=2x5. */
+.monitor-packed {
+  --monitor-secondary-text: #4d4d4d;
+  --ready-color: #16a34a;
+  color: var(--monitor-secondary-text);
+  background: #ffffff;
+}
+
+.monitor-packed .status-columns,
+.monitor-packed .status-column {
+  background: transparent;
+}
+
+.monitor-packed .category-curry {
+  --monitor-card-bg: #f5c62b;
+}
+
+.monitor-packed .category-pasta {
+  --monitor-card-bg: #5dbb6d;
+}
+
+.monitor-packed .category-donburi {
+  --monitor-card-bg: #5b9dd7;
+}
+
+.monitor-packed .category-hot-sand {
+  --monitor-card-bg: #ee97b7;
+}
+
+.monitor-packed .order-row {
+  background: var(--monitor-card-bg);
+  border-color: var(--monitor-card-bg);
+}
+
+.monitor-packed .ready-column .order-row {
+  aspect-ratio: auto;
+  border-radius: min(18px, calc(var(--completed-item-height) * 0.08));
+  grid-template-rows: minmax(0, 68fr) minmax(0, 32fr);
+}
+
+.monitor-packed .ready-column .product-label,
+.monitor-packed .ready-column .order-number {
+  color: #242424;
+}
+
+.monitor-packed .audio-enable-button {
+  background: #ffd84d;
+  border-color: #111111;
+  border-radius: 12px;
+}
+
+.monitor-packed .audio-enable-button:hover {
+  background: #ffcf1f;
+}
+
+.monitor-packed .screen-header,
+.monitor-packed .screen-footer,
+.monitor-packed .ready-column {
+  border: 0;
+}
+
+.monitor-packed .screen-title,
+.monitor-packed .preparing-column .column-heading,
+.monitor-packed .preparing-column .product-label,
+.monitor-packed .preparing-column .order-number,
+.monitor-packed .preparing-column .monitor-empty-state,
+.monitor-packed .guidance-text,
+.monitor-packed .audio-enable-button,
+.monitor-packed .audio-status {
+  color: var(--monitor-secondary-text);
+}
+
+.monitor-packed .preparing-list,
+.monitor-packed .preparing-list:has(.order-row) {
+  grid-template-columns: repeat(var(--preparing-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, var(--preparing-item-height)));
+  grid-auto-flow: column;
+  gap: var(--preparing-item-gap, 4px);
+  padding: 0;
+  justify-content: stretch;
+}
+
+.monitor-packed .preparing-list .order-row {
+  aspect-ratio: auto;
+  border-radius: min(14px, calc(var(--preparing-item-height) * 0.10));
+  grid-template-rows: minmax(0, 7fr) minmax(0, 3fr);
+  row-gap: min(2px, calc(var(--preparing-item-height) * 0.015));
+  padding: min(2px, calc(var(--preparing-item-height) * 0.015));
+}
+
+.monitor-packed .status-columns {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+
+.monitor-packed .preparing-list .product-label,
+.monitor-packed .preparing-list .order-number {
+  height: 100%;
+  min-height: 0;
+}
+
+.monitor-packed .preparing-list svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: scale(0.9);
+}
+
+.monitor-packed .ready-list .product-label,
+.monitor-packed .ready-list .order-number {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.monitor-packed .ready-list,
+.monitor-packed .ready-list:has(.order-row) {
+  grid-template-columns: repeat(var(--completed-columns, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--completed-rows, 2), minmax(0, var(--completed-item-height)));
+  grid-auto-flow: column;
+  justify-content: stretch;
+}
+
+.monitor-packed .ready-list svg {
+  display: block;
+  width: 94%;
+  height: 70%;
+  overflow: hidden;
+}
+
+.monitor-packed .ready-announcement {
+  display: grid;
+  grid-template-rows: minmax(0, 75fr) minmax(0, 25fr);
+  grid-template-areas: "number" "category";
+  height: min(70%, 440px);
+  min-height: 0;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 18px;
+}
+
+.monitor-packed .ready-announcement[hidden] {
+  display: none;
+}
+
+.monitor-packed .ready-announcement-number {
+  grid-area: number;
+}
+
+.monitor-packed .ready-announcement-category {
+  grid-area: category;
+}
+
+.monitor-packed .ready-announcement-number,
+.monitor-packed .ready-announcement-category {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.monitor-packed .ready-announcement svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: scale(0.86);
+}
+
+/* Alternate comparison: neutral labels, category color on the text. */
+.monitor-text-color .category-curry {
+  --monitor-category-text: #f2c600;
+}
+
+.monitor-packed.monitor-text-color .category-curry svg text {
+  stroke: #957500;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.monitor-text-color .category-pasta {
+  --monitor-category-text: #3e9d50;
+}
+
+.monitor-text-color .category-donburi {
+  --monitor-category-text: #357fbf;
+}
+
+.monitor-text-color .category-hot-sand {
+  --monitor-category-text: #c95084;
+}
+
+.monitor-packed.monitor-text-color .order-row,
+.monitor-packed.monitor-text-color .ready-announcement {
+  background: #ffffff;
+  border-color: #bec5ce;
+}
+
+.monitor-packed.monitor-text-color .order-list .product-label,
+.monitor-packed.monitor-text-color .order-list .order-number,
+.monitor-packed.monitor-text-color .ready-announcement-category,
+.monitor-packed.monitor-text-color .ready-announcement-number {
+  color: var(--monitor-category-text, var(--monitor-card-bg, #242424));
+}
+
+.monitor-packed.monitor-text-color .ready-list .order-row {
+  padding-inline: 2px;
+}
+
+.monitor-packed.monitor-text-color .ready-list .product-label svg {
+  width: 100%;
+  height: 90%;
+}
+
+.monitor-packed.monitor-text-color .preparing-list .product-label svg {
+  transform: none;
+}

@@ -1,0 +1,17 @@
+/* Keep normal operation quiet; show the reason only when audio needs attention. */
+.audio-status.has-audio-issue {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 4px 0 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  max-width: 300px;
+  color: #624800;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.monitor-packed .audio-status.has-audio-issue { color: #624800; }

@@ -1,0 +1,59 @@
+/* Ticket palette selected from the physical labels on 2026-10-30:
+   curry: upper left; bowl: second row left; pasta/hot sandwich: right. */
+.status-screen .category-curry {
+  --ticket-color: #dfc600;
+  --ticket-ink: #111111;
+  --ticket-outline: #805d00;
+}
+.status-screen .category-donburi {
+  --ticket-color: #0067a6;
+  --ticket-ink: #ffffff;
+  --ticket-outline: #00436d;
+}
+.status-screen .category-pasta {
+  --ticket-color: #287a32;
+  --ticket-ink: #ffffff;
+  --ticket-outline: #194e20;
+}
+.status-screen .category-hot-sand {
+  --ticket-color: #c61c63;
+  --ticket-ink: #ffffff;
+  --ticket-outline: #861343;
+}
+.status-screen :is(.category-curry, .category-donburi, .category-pasta, .category-hot-sand) {
+  --monitor-card-bg: var(--ticket-color);
+  --monitor-preparing-bg: var(--ticket-color);
+  --monitor-ready-bg: var(--ticket-color);
+  --monitor-category-border: var(--ticket-color);
+  --monitor-category-text: var(--ticket-color);
+  --monitor-accent-color: var(--ticket-ink);
+}
+
+/* Outlines on the white list tiles match the existing curry treatment. */
+.status-screen.monitor-text-color .order-list .order-row svg text {
+  stroke: var(--ticket-outline);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+/* Solid-background labels use white lettering, except black on curry yellow. */
+.status-screen:not(.monitor-text-color) .order-list .product-label,
+.status-screen:not(.monitor-text-color) .order-list .order-number,
+.status-screen:not(.monitor-text-color) .ready-announcement-category,
+.status-screen:not(.monitor-text-color) .ready-announcement-number {
+  color: var(--ticket-ink);
+}
+
+/* Keep the text-color list. Both completion and reminder popups use a solid tile. */
+.status-screen.monitor-text-color .ready-announcement[data-announcement-type] {
+  background: var(--ticket-color);
+  border-color: var(--ticket-color);
+}
+.status-screen.monitor-text-color .ready-announcement[data-announcement-type] .ready-announcement-category,
+.status-screen.monitor-text-color .ready-announcement[data-announcement-type] .ready-announcement-number {
+  color: var(--ticket-ink);
+}
+.status-screen.monitor-text-color .ready-announcement[data-announcement-type] svg text {
+  stroke: none;
+}

@@ -1,0 +1,36 @@
+#categoryBoard .order-card,
+.gesture-history-board .order-card {
+  /* The gesture handler scrolls on a swipe and starts dragging after a hold.
+     Switching touch-action mid-contact cannot cancel a browser-owned pan. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+
+#categoryBoard .order-card:active, .gesture-history-board .order-card:active { cursor: grabbing; }
+.gesture-drag-source { opacity: 0.45; }
+.gesture-drop-allowed { outline: 2px dashed #68776c; outline-offset: -3px; }
+.gesture-drop-hover { outline: 4px solid #28713d; outline-offset: -4px; }
+.staff-screen.ui-trial #categoryBoard .unused-action.gesture-drop-allowed {
+  outline: 2px dashed #68776c; outline-offset: -3px;
+}
+.staff-screen.ui-trial #categoryBoard .unused-action.gesture-drop-hover {
+  border-color: #28713d; outline: 4px solid #28713d; outline-offset: -4px;
+}
+.staff-screen.ui-trial #categoryBoard .unused-action.gesture-drop-allowed:disabled { opacity: 1; }
+.gesture-drag-ghost {
+  position: fixed;
+  z-index: 1000;
+  transform: translate(-50%, -120%);
+  pointer-events: none;
+  padding: 12px 18px;
+  border: 2px solid #3b493e;
+  border-radius: 6px;
+  background: #fff4b8;
+  color: #202820;
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+}

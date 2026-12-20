@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>注文番号管理 ドラッグ比較版</title>
+  <link rel="stylesheet" href="css/style.css?v=20261030-tickets45">
+  <link rel="stylesheet" href="css/staff-capacity.css?v=20261016-1">
+  <link rel="stylesheet" href="css/staff-drag.css?v=20261028-touch1">
+  <link rel="stylesheet" href="css/ui-trial.css?v=20261019-selection1">
+</head>
+<body>
+  <main class="staff-screen" aria-label="店員さん用注文番号管理画面">
+    <header class="app-header">
+      <div class="app-title-group">
+        <h1 class="app-title">注文番号管理（ドラッグ比較版）</h1>
+        <button class="header-view-button" id="pickedUpViewButton" type="button">受け取り済み番号</button>
+      </div>
+      <div class="header-actions">
+        <div
+          class="staff-connection-panel is-checking"
+          id="staffConnectionPanel"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span class="staff-connection-state-row">
+            <span class="staff-connection-dot" aria-hidden="true"></span>
+            <span class="staff-connection-status" id="syncStatus">接続確認中</span>
+          </span>
+          <span class="staff-connection-message" id="syncMessage">サーバーへの接続を確認しています</span>
+          <span class="staff-connection-updated-at" id="syncUpdatedAt">最終更新 取得できていません</span>
+        </div>
+        <div class="settings-wrapper">
+          <button class="settings-button" id="settingsButton" type="button" aria-label="設定" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu">&#9881;</button>
+          <div class="settings-menu" id="settingsMenu" hidden>
+            <p class="settings-menu-title">設定</p>
+            <button class="settings-menu-button" id="ticketLimitButton" type="button">枚数設定</button>
+            <button class="settings-menu-button" id="categoryVisibilityButton" type="button">商品種類設定</button>
+            <button class="settings-danger-button" id="resetButton" type="button">営業終了・一括クリア</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="settings-modal-backdrop" id="ticketLimitModal" hidden>
+      <section
+        class="settings-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ticketLimitModalTitle"
+        aria-describedby="ticketLimitModalDescription"
+      >
+        <header class="settings-modal-header">
+          <h2 class="settings-modal-title" id="ticketLimitModalTitle">発券枚数設定</h2>
+        </header>
+        <form class="ticket-limit-form" id="ticketLimitForm">
+          <p class="settings-modal-description" id="ticketLimitModalDescription">商品種類ごとの発券枚数を0〜45枚で設定します。数字を直接入力するか、＋・−ボタンで調整できます。</p>
+          <div class="ticket-limit-fields" id="ticketLimitFields"></div>
+          <p class="ticket-limit-error" id="ticketLimitError" role="alert" hidden></p>
+          <div class="settings-modal-actions">
+            <button class="modal-cancel-button" id="ticketLimitCancelButton" type="button">キャンセル</button>
+            <button class="modal-save-button" id="ticketLimitSaveButton" type="submit">保存する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="settings-modal-backdrop" id="categoryVisibilityModal" hidden>
+      <section
+        class="settings-modal category-visibility-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="categoryVisibilityModalTitle"
+        aria-describedby="categoryVisibilityModalDescription"
+      >
+        <header class="settings-modal-header">
+          <h2 class="settings-modal-title" id="categoryVisibilityModalTitle">商品種類設定</h2>
+        </header>
+        <form class="category-visibility-form" id="categoryVisibilityForm">
+          <p class="settings-modal-description" id="categoryVisibilityModalDescription">店員さん画面と利用者モニターに表示する商品種類を選択します。非表示にしても注文状態は保持されます。</p>
+          <div class="category-visibility-fields" id="categoryVisibilityFields"></div>
+          <p class="ticket-limit-error" id="categoryVisibilityError" role="alert" hidden></p>
+          <div class="settings-modal-actions">
+            <button class="modal-cancel-button" id="categoryVisibilityCancelButton" type="button">キャンセル</button>
+            <button class="modal-save-button" id="categoryVisibilitySaveButton" type="submit">保存する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="category-board" id="categoryBoard" aria-label="カテゴリ別注文番号管理"></section>
+
+    <section class="picked-up-view" id="pickedUpView" aria-labelledby="pickedUpViewTitle" hidden>
+      <header class="picked-up-view-header">
+        <h2 class="picked-up-view-title" id="pickedUpViewTitle">受け取り済み番号</h2>
+      </header>
+      <section class="category-board picked-up-board" id="pickedUpBoard" aria-label="カテゴリ別受け取り済み番号"></section>
+    </section>
+
+    <footer class="operation-panel" aria-label="選択中の注文操作">
+      <div class="selection-summary">
+        <p class="selection-label">選択中</p>
+        <p class="selected-order-text" id="selectedOrderText">選択されていません</p>
+        <div class="staff-notification" id="staffNotification" aria-atomic="true" hidden>
+          <span class="staff-notification-icon" id="staffNotificationIcon" aria-hidden="true"></span>
+          <span class="staff-notification-text" id="staffNotificationText"></span>
+        </div>
+      </div>
+      <div class="move-actions" aria-label="状態変更"></div>
+    </footer>
+  </main>
+
+  <script src="js/ui-trial.js?v=20261018-1"></script>
+  <script src="js/state.js?v=20261124-alacarte1"></script>
+  <script src="js/staff-drag.js?v=20261028-touch1" data-drag-enabled="true"></script>
+  <script src="js/staff.js?v=20261031-debug1"></script>
+</body>
+</html>
